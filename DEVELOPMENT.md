@@ -238,3 +238,7 @@ Huy hiệu đầu ô dùng **hình con vật**, không dùng chữ A/B/C hay s�
 | A. Kẹo dẻo | Viền dày theo màu, bóng đáy 3D, huy hiệu tròn hình con vật, bấm thì lún xuống |
 | B. Bong bóng thoại | Bo tròn hình viên thuốc, có đuôi bong bóng, viền đôi |
 | C. Nhãn dán | Viền trắng dày, hơi nghiêng như sticker, có ngôi sao ở góc |
+
+### 9.4. Trang chọn tuần (đã áp dụng)
+
+Áp dụng cho Sổ tay và Bản đồ tuần học: khung bo tròn nhiều lớp, tiêu đề dạng biển tên, mỗi ô tuần một màu (6 màu luân phiên) kèm huy hiệu con vật. Chữ "Tuần" luôn nằm trên một dòng, số tuần ở dòng dưới. Điện thoại hiển thị 4 cột.
