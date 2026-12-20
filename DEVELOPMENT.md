@@ -100,10 +100,10 @@ File được ghép thêm nhiều lớp qua các phiên bản. Theo thứ tự:
 | Đấu trường | `pick('game')` | Chọn môn, sau đó chọn tuần |
 | Kho báu | `treasure()` | Huy hiệu mở khoá ở 0, 10, 30, 60, 100 sao |
 | Sổ tay | `studyPick()` | Kiến thức cần nhớ theo môn và tuần |
-| Bảng vàng | `ranking()` | Xếp hạng 7 ngày, 30 ngày, tất cả (cần vào lớp) |
+| Bảng vàng | `ranking()` | Xếp hạng theo số câu khác nhau trả lời đúng (xem mục 10) |
 | Hồ sơ | `profile()` | Đặt biệt danh, lưu trên thiết bị |
-| Giáo viên | `teacher()` | Tạo lớp, xem kết quả, cộng/trừ sao, bật/tắt bảng vàng (cần đăng nhập) |
-| Tài khoản | `account()` | Học sinh vào lớp bằng mã; giáo viên đăng ký, đăng nhập |
+| Giáo viên | `teacher()` | Chỉ cô giáo: bảng tổng hợp, lịch sử đúng/sai, đặt lại PIN, tải file dữ liệu |
+| Tài khoản | `account()` | Chọn tên trong danh sách, nhập PIN 6 số; chưa có PIN thì tạo mới |
 | Ôn thi | `examMenu()` | Danh sách đề Toán và Tiếng Việt, đề 11–30 |
 
 **Luồng chơi chính:** Toán → chọn tuần → Bắt đầu hành trình → trả lời từng nhiệm vụ → xem lời giải → hoàn thành, ôn lại câu sai.
@@ -157,6 +157,15 @@ Các đối tượng mà ứng dụng gọi đến:
 - Publishable key được phép công khai, nhưng repository đang công khai nên dữ liệu chỉ được bảo vệ bằng **Row Level Security**. Cần kiểm tra RLS đã bật cho cả bốn bảng và ba hàm RPC.
 - Không đưa `service_role` key vào repository.
 - Người dùng là trẻ em: chỉ thu biệt danh, không thu thông tin cá nhân.
+
+---
+
+### Đăng nhập và lịch sử làm bài (từ 20/12/2026, thay cho Supabase ở trên)
+
+- `du-lieu-lop.js`: danh sách lớp, PIN, lịch sử cố định. `accounts.js`: đăng nhập, ghi lịch sử, bảng vàng, Góc giáo viên. Code Supabase trong `index.html` không còn được dùng.
+- Dữ liệu phát sinh nằm trong `localStorage` (`vqtt-pins`, `vqtt-history`, `kingdom-v2:<id>`), **chỉ có trên máy đó**. Muốn lưu vào code: Góc giáo viên → Tải file dữ liệu → chép đè `du-lieu-lop.js`.
+- Lịch sử chỉ ghi câu hỏi hành trình (Toán, `BANK`) theo số thứ tự câu, nên không đổi thứ tự câu cũ.
+- PIN nằm trong mã nguồn công khai và được kiểm tra trên trình duyệt, nên chỉ ngăn chọn nhầm tên, không phải bảo mật thật.
 
 ---
 
