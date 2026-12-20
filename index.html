@@ -74,4 +74,62 @@ const task56=task;task=function(){task56();routeDraw56()};
 .bibi6{display:block;width:clamp(78px,15vw,140px);aspect-ratio:1;background-repeat:no-repeat;flex:none;pointer-events:none}.dragon56 .bibi6{width:100%}.bibirow6{display:flex;align-items:center;gap:12px;margin:6px 0}.bibirow6 h3{margin:0}.choice{background:#fff!important;color:#000!important;border:2px solid #c9c3da;min-height:64px;padding:16px 20px!important;white-space:normal}.hint6{width:44px;vertical-align:middle;margin-right:8px} .fx6{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%);width:min(55vw,330px);z-index:9990;pointer-events:none}.progress6{height:20px;border:3px solid #e7ac36;border-radius:20px;background:#f6e4bb;overflow:hidden}.progress6>div{height:100%;background:linear-gradient(#6df9e4,#079b9d);border-radius:20px}.reward57 .bibi6{margin:auto;width:180px}@media(prefers-reduced-motion:reduce){.fx6{display:none}}@media print{.bibi6,.fx6{display:none}}
 </style><script>
 (()=>{const dims={"idle": [4, 3], "wave": [4, 3], "walk": [4, 3], "left": [4, 3], "jump": [4, 3], "fly": [4, 3], "trophy": [4, 3], "encourage": [4, 3], "star": [4, 3], "think": [4, 3], "point": [4, 3], "clap": [4, 3], "confetti": [4, 3], "cup": [6, 2], "light": [5, 4], "chest": [6, 2], "halo": [5, 3], "stars": [6, 2], "portal": [6, 2], "dust": [6, 2]};const reduced=matchMedia('(prefers-reduced-motion: reduce)');function sprite(name,loop=true){let e=document.createElement('span');e.className='bibi6';e.setAttribute('role','img');e.setAttribute('aria-label','Rồng Bibi');let [c,r]=dims[name];e.style.backgroundImage=`url(art6/${name}.webp)`;e.style.backgroundSize=`${c*100}% ${r*100}%`;let n=0;function draw(){e.style.backgroundPosition=`${(n%c)*100/(c-1)}% ${Math.floor(n/c)*100/(r-1)}%`;}draw();if(!reduced.matches){let t=setInterval(()=>{if(!e.isConnected){clearInterval(t);return}n++;if(n>=c*r){if(!loop){clearInterval(t);return}n=0}draw()},90)}return e}function effect(name){let e=sprite(name,false);e.classList.add('fx6');document.body.append(e);setTimeout(()=>e.remove(),dims[name][0]*dims[name][1]*90+100)}let old=task;task=function(){old();let d=document.querySelector('.dragon56');if(d){d.replaceChildren(sprite('walk'));setTimeout(()=>{if(d.isConnected)d.replaceChildren(sprite('idle'))},1800)}let h=document.querySelector('#work')?.previousElementSibling;let work=document.querySelector('#work');if(work){let row=document.createElement('div');row.className='bibirow6';row.append(sprite('think'));work.before(row)}let p=document.querySelector('.journey + progress')||document.querySelector('progress');if(p){let bar=document.createElement('div');bar.className='progress6';bar.setAttribute('role','progressbar');bar.setAttribute('aria-valuenow',Math.round(100*pos/run.length));bar.innerHTML=`<div style="width:${100*pos/run.length}%"></div>`;p.replaceWith(bar)}let hint=document.querySelector('#work + details summary');if(hint){hint.innerHTML='<img class="hint6" src="art6/hint.webp" alt=""> Bibi gợi ý';hint.parentElement.addEventListener('toggle',()=>{if(hint.parentElement.open){let r=document.querySelector('.bibirow6');if(r)r.replaceChildren(sprite('point'))}})}};let j=judge;judge=function(a){let before=correct,was=answered;j(a);if(!was&&answered){let ok=correct>before;let r=document.querySelector('.bibirow6');if(r)r.replaceChildren(sprite(ok?'clap':'encourage'));if(ok)effect('stars')}};let adv=advance;advance=function(){let last=pos===run.length-1,stage=run[pos]?.c;adv();if(last){effect('confetti');let r=document.querySelector('.reward57');if(r)r.replaceChildren(sprite('trophy'))}else if(run[pos]?.c!==stage)effect('portal')};let h=home;home=function(){h();let el=document.querySelector('.bibi-intro img,.bibi-about img,.about-bibi img');if(el){el.replaceWith(sprite('wave'))}};})();
-</script></html>
+</script><style>
+/* Hộp câu trả lời hoạt hình: mỗi câu hỏi nhận ngẫu nhiên look-a, look-b hoặc look-c */
+#work[class*=look-] .choice{--c:#8c56ca;--s:#7744ac;display:flex;align-items:center;gap:14px;position:relative;min-height:68px;padding:8px 14px!important;text-align:left;font-family:Nunito,system-ui,sans-serif;font-weight:800}
+#work[class*=look-] .choice:nth-child(3n+2){--c:#70a744;--s:#548c35}
+#work[class*=look-] .choice:nth-child(3n){--c:#5599d4;--s:#3979b3}
+#work[class*=look-] .choice.good{--c:#3d8b29;--s:#3d8b29}
+#work[class*=look-] .choice.bad{--c:#bb6251;--s:#bb6251}
+.pet58{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#fff;border:3px solid var(--c);font-size:26px;line-height:1}
+
+/* A: kẹo dẻo */
+#work.look-a .choice{border:4px solid var(--c);border-radius:24px;box-shadow:0 7px 0 var(--s);margin-bottom:7px}
+#work.look-a .choice::after{content:"";position:absolute;top:6px;right:18px;width:30px;height:7px;border-radius:9px;background:var(--c);opacity:.25}
+#work.look-a .choice:not(:disabled):active{transform:translateY(5px);box-shadow:0 2px 0 var(--s)}
+
+/* B: bong bóng thoại */
+#work.look-b{row-gap:20px}
+#work.look-b .choice{border:6px double var(--c);border-radius:34px;box-shadow:none}
+#work.look-b .choice::before{content:"";position:absolute;left:42px;bottom:-13px;width:18px;height:18px;background:inherit;border-right:4px solid var(--c);border-bottom:4px solid var(--c);transform:rotate(45deg)}
+
+/* C: nhãn dán */
+#work.look-c{row-gap:18px}
+#work.look-c .choice{border:6px solid #fff;border-radius:18px;outline:3px solid var(--c);box-shadow:0 6px 12px #5a2d0055;transform:rotate(-1deg)}
+#work.look-c .choice:nth-child(even){transform:rotate(1deg)}
+#work.look-c .choice:not(:disabled):hover{transform:rotate(0) scale(1.03)}
+#work.look-c .choice::after{content:"⭐";position:absolute;top:-18px;right:-8px;font-size:26px;pointer-events:none}
+
+/* Dấu đúng / sai */
+#work[class*=look-] .choice.good::after,#work[class*=look-] .choice.bad::after{content:"✓";position:static;margin-left:auto;width:auto;height:auto;background:none;opacity:1;font-size:28px;font-weight:900}
+#work[class*=look-] .choice.bad::after{content:"✗"}
+
+/* Câu nhập số: ô nhập dùng cùng kiểu */
+#work[class*=look-] #num{min-height:68px;background:#fff;color:#000;font-size:22px;font-weight:800;text-align:center}
+#work.look-a #num{border:4px solid #8c56ca;border-radius:24px;box-shadow:0 7px 0 #7744ac;margin-bottom:7px}
+#work.look-b #num{border:6px double #5599d4;border-radius:34px}
+#work.look-c #num{border:6px solid #fff;border-radius:18px;outline:3px solid #70a744;box-shadow:0 6px 12px #5a2d0055}
+</style>
+<script>
+(()=>{
+const looks=['look-a','look-b','look-c'], pets=['🐰','🐻','🐸','🐱'];
+let last='';
+const baseTask=task;
+task=function(){
+  baseTask();
+  const work=document.querySelector('#work');
+  if(!work)return;
+  const pool=looks.filter(l=>l!==last);
+  last=pool[Math.floor(Math.random()*pool.length)];
+  work.classList.add(last);
+  work.querySelectorAll('.choice').forEach((b,i)=>{
+    const pet=document.createElement('span');
+    pet.className='pet58';
+    pet.setAttribute('aria-hidden','true');
+    pet.textContent=pets[i%pets.length];
+    b.prepend(pet);
+  });
+};
+})();
+</script>
+</html>

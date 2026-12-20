@@ -83,6 +83,7 @@ File được ghép thêm nhiều lớp qua các phiên bản. Theo thứ tự:
 | `<script>` `route56` | Vẽ đường đi và vị trí Bibi trên bản đồ |
 | `audio57` | Âm thanh và pháo sao |
 | `bibi6` | Sprite động từ `art6/`, thanh tiến độ, kiểu ô đáp án `.choice` |
+| `look-*` (cuối file) | Ba kiểu hộp câu trả lời, chọn ngẫu nhiên theo câu |
 
 **Lưu ý khi sửa code:**
 - Nhiều hàm (`home`, `task`, `judge`, `advance`, `week`…) bị **bọc hoặc ghi đè nhiều lần** ở các khối phía sau. Hãy tìm tất cả chỗ gán trước khi sửa một hàm.
@@ -226,12 +227,14 @@ Phát hiện qua đọc mã, chưa kiểm thử trên trình duyệt.
 
 Chữ: **Nunito** đậm cho đáp án, **Baloo 2** cho tiêu đề.
 
-### 9.3. Hộp câu trả lời (đề xuất, chờ chọn)
+### 9.3. Hộp câu trả lời (đã áp dụng)
+
+Mỗi câu hỏi nhận ngẫu nhiên một trong ba phương án, không trùng phương án của câu liền trước. Code nằm ở khối `<style>`/`<script>` cuối `index.html` (lớp `look-a`, `look-b`, `look-c` trên `#work`). Áp dụng cho ô trắc nghiệm và ô nhập số; lưới điểm và nút sắp xếp số giữ kiểu cũ.
 
 Huy hiệu đầu ô dùng **hình con vật**, không dùng chữ A/B/C hay số 1/2/3, vì nhiều câu có đáp án là chính chữ cái hoặc con số.
 
 | Phương án | Mô tả |
 |---|---|
-| **A. Kẹo dẻo** (khuyến nghị) | Viền dày theo màu, bóng đáy 3D, huy hiệu tròn hình con vật, bấm thì lún xuống |
+| A. Kẹo dẻo | Viền dày theo màu, bóng đáy 3D, huy hiệu tròn hình con vật, bấm thì lún xuống |
 | B. Bong bóng thoại | Bo tròn hình viên thuốc, có đuôi bong bóng, viền đôi |
 | C. Nhãn dán | Viền trắng dày, hơi nghiêng như sticker, có ngôi sao ở góc |
